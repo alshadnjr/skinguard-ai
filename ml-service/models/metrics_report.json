@@ -1,0 +1,55 @@
+{
+  "model_architecture": "MobileNetV2 (Transfer Learning)",
+  "dataset": "HAM10000",
+  "smoke_test_run": true,
+  "classes": [
+    "akiec",
+    "bcc",
+    "bkl",
+    "df",
+    "mel",
+    "nv",
+    "vasc"
+  ],
+  "overall_accuracy": 0.2667,
+  "macro_roc_auc": 0.7632,
+  "melanoma_vs_rest_sensitivity": 0.0,
+  "per_class_metrics": {
+    "akiec": {
+      "sensitivity_recall": 0.0,
+      "specificity": 0.9259,
+      "support": 3
+    },
+    "bcc": {
+      "sensitivity_recall": 0.0,
+      "specificity": 0.9231,
+      "support": 4
+    },
+    "bkl": {
+      "sensitivity_recall": 0.3333,
+      "specificity": 0.9583,
+      "support": 6
+    },
+    "df": {
+      "sensitivity_recall": 0.0,
+      "specificity": 1.0,
+      "support": 6
+    },
+    "mel": {
+      "sensitivity_recall": 0.0,
+      "specificity": 1.0,
+      "support": 4
+    },
+    "nv": {
+      "sensitivity_recall": 0.6667,
+      "specificity": 0.8889,
+      "support": 3
+    },
+    "vasc": {
+      "sensitivity_recall": 1.0,
+      "specificity": 0.4615,
+      "support": 4
+    }
+  },
+  "warning": "SMOKE TEST MODEL ONLY. Do not use for clinical inference."
+}

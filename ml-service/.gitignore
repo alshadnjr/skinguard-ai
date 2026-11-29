@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+env/
+venv/
+
+# Dataset & Raw Images (Never commit raw images)
+data/*
+!data/.gitkeep
+
+# Trained Model Binaries
+models/*.pt
+models/*.pth
+models/*.keras
+models/*.h5
+models/*.onnx
+
+# Environment
+.env
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+

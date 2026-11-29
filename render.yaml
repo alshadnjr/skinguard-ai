@@ -1,0 +1,55 @@
+services:
+  # 1. FastAPI Machine Learning Microservice
+  - type: web
+    name: skinguard-ml
+    env: docker
+    dockerfilePath: ./ml-service/Dockerfile
+    dockerContext: ./ml-service
+    plan: free
+    region: oregon
+    healthCheckPath: /health
+    envVars:
+      - key: ML_API_KEY
+        generateValue: true
+      - key: PYTHONUNBUFFERED
+        value: "1"
+
+  # 2. Node.js Express Backend API
+  - type: web
+    name: skinguard-api
+    env: node
+    plan: free
+    region: oregon
+    buildCommand: cd server && npm install
+    startCommand: cd server && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ML_SERVICE_URL
+        fromService:
+          type: web
+          name: skinguard-ml
+          property: host
+      - key: ML_API_KEY
+        fromService:
+          type: web
+          name: skinguard-ml
+          envVarKey: ML_API_KEY
+      - key: CLIENT_ORIGIN
+        value: https://skinguard-ai.vercel.app
+      - key: STORAGE_TYPE
+        value: cloudinary
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+

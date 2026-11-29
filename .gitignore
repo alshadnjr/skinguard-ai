@@ -1,0 +1,44 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies & virtual environments
+node_modules/
+.venv/
+venv/
+
+# Python caches & notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Build outputs
+dist/
+build/
+.next/
+
+# OS, logs & editors
+.DS_Store
+*.log
+.idea/
+.vscode/
+
+# Installers, apps & archives
+*.app/
+*.dmg
+*.exe
+*.pkg
+*.zip
+*.tar.gz
+
+# Raw datasets, personal/patient skin images & runtime uploads
+data/
+ml-service/data/*
+!ml-service/data/.gitkeep
+server/uploads/
+uploads/
+*user_*
+ml-service/tests/samples/healthy/
+scratch/
