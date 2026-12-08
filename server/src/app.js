@@ -54,12 +54,15 @@ export function createApp() {
   // CSRF Defense-in-Depth for mutation requests
   app.use(csrfProtection);
 
-  // General Rate Limiter (120 requests per minute)
+  // General Rate Limiter (600 requests per minute, skipping static image GETs and session checks)
   const generalLimiter = rateLimit({
     windowMs: 60 * 1000,
-    max: 120,
+    max: 600,
     standardHeaders: true,
     legacyHeaders: false,
+    skip: (req) =>
+      req.method === 'GET' &&
+      (req.path.startsWith('/uploads/') || req.path === '/auth/session' || req.path === '/health'),
     message: { error: 'Too many requests, please try again later.' },
   });
   app.use('/api', generalLimiter);

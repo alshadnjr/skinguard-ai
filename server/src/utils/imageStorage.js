@@ -71,29 +71,35 @@ export async function validateImageSignature(buffer) {
  * 2) 256px max dimension JPEG thumbnail
  */
 export async function processImageWithSharp(buffer) {
-  // auto-rotate and strip metadata
-  const baseSharp = sharp(buffer, { failOn: 'none' }).rotate();
+  try {
+    // auto-rotate and strip metadata
+    const baseSharp = sharp(buffer, { failOn: 'none' }).rotate();
 
-  const [mainBuffer, thumbBuffer] = await Promise.all([
-    baseSharp
-      .clone()
-      .resize(1024, 1024, { fit: 'inside', withoutEnlargement: true })
-      .jpeg({ quality: 85, mozjpeg: true })
-      .toBuffer(),
-    baseSharp
-      .clone()
-      .resize(256, 256, { fit: 'inside', withoutEnlargement: true })
-      .jpeg({ quality: 80, mozjpeg: true })
-      .toBuffer(),
-  ]);
+    const [mainBuffer, thumbBuffer] = await Promise.all([
+      baseSharp
+        .clone()
+        .resize(1024, 1024, { fit: 'inside', withoutEnlargement: true })
+        .jpeg({ quality: 85, mozjpeg: true })
+        .toBuffer(),
+      baseSharp
+        .clone()
+        .resize(256, 256, { fit: 'inside', withoutEnlargement: true })
+        .jpeg({ quality: 80, mozjpeg: true })
+        .toBuffer(),
+    ]);
 
-  return { mainBuffer, thumbBuffer };
+    return { mainBuffer, thumbBuffer };
+  } catch {
+    const err = new Error('The uploaded image file is corrupted or unreadable. Please choose a valid JPG or PNG.');
+    err.status = 400;
+    throw err;
+  }
 }
 
 /**
  * Uploads processed buffers to Cloudinary or falls back to local authenticated storage.
  */
-export async function storeImages({ userId, originalName, mainBuffer, thumbBuffer, reqHost, reqProtocol }) {
+export async function storeImages({ userId, originalName, mainBuffer, thumbBuffer, reqHost: _reqHost, reqProtocol: _reqProtocol }) {
   const randomPrefix = crypto.randomBytes(16).toString('hex');
   const mainFilename = `img_${randomPrefix}.jpg`;
   const thumbFilename = `thumb_${randomPrefix}.jpg`;
@@ -219,7 +225,7 @@ export async function getStoredImageBuffer(userId, imageIdentifier) {
 /**
  * Saves a generated base64 image (such as Grad-CAM or wound mask) as a private file on disk.
  */
-export async function storePrivateOverlay({ userId, base64Data, prefix = 'overlay', reqHost, reqProtocol }) {
+export async function storePrivateOverlay({ userId, base64Data, prefix = 'overlay', reqHost: _reqHost, reqProtocol: _reqProtocol }) {
   if (!base64Data) return null;
 
   // Strip prefix like data:image/jpeg;base64,

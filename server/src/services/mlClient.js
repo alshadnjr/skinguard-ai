@@ -1,6 +1,11 @@
-const ML_SERVICE_URL = process.env.ML_SERVICE_URL || 'http://localhost:8000';
+const rawMlUrl = (process.env.ML_SERVICE_URL || 'http://localhost:8000').replace(/\/+$/, '');
+const ML_SERVICE_URL = rawMlUrl.startsWith('http://') || rawMlUrl.startsWith('https://')
+  ? rawMlUrl
+  : rawMlUrl.includes(':')
+  ? `http://${rawMlUrl}`
+  : `https://${rawMlUrl}`;
 const ML_API_KEY = process.env.ML_API_KEY || 'skinguard_shared_ml_secret_key_change_in_production';
-const TIMEOUT_MS = 20000; // 20-second timeout
+const TIMEOUT_MS = 45000; // 45-second timeout to tolerate free-tier cold starts
 
 /**
  * Executes a fetch request with timeout and 1 retry on network/transient failures.

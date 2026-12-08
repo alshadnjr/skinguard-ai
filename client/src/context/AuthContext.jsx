@@ -9,8 +9,8 @@ export function AuthProvider({ children }) {
 
   const fetchCurrentUser = async () => {
     try {
-      const res = await api.get('/auth/me');
-      setUser(res.data.user);
+      const res = await api.get('/auth/session');
+      setUser(res.data.user || null);
     } catch {
       setUser(null);
     } finally {

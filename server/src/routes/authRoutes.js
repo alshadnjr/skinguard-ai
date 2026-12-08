@@ -149,6 +149,33 @@ authRouter.post('/logout', (req, res) => {
   res.json({ message: 'Logged out successfully' });
 });
 
+// GET /api/auth/session - non-erroring session check for frontend initialization
+authRouter.get('/session', async (req, res) => {
+  try {
+    const token = req.cookies?.skinguard_token;
+    if (!token) {
+      return res.json({ authenticated: false, user: null });
+    }
+    const secret = process.env.JWT_SECRET || 'skinguard_default_secret_key_change_me';
+    const decoded = jwt.verify(token, secret);
+    const user = await User.findById(decoded.id).select('-passwordHash').lean();
+    if (!user) {
+      return res.json({ authenticated: false, user: null });
+    }
+    return res.json({
+      authenticated: true,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        consentAcceptedAt: user.consentAcceptedAt,
+      },
+    });
+  } catch {
+    return res.json({ authenticated: false, user: null });
+  }
+});
+
 // GET /api/auth/me
 authRouter.get('/me', authenticate, (req, res) => {
   res.json({

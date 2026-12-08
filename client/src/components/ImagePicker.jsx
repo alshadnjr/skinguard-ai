@@ -25,6 +25,10 @@ export default function ImagePicker({ image, onImagePick, onImageRemove, onError
       if (onError) onError('Please choose a valid JPG or PNG image.');
       return;
     }
+    if (f.size === 0) {
+      if (onError) onError('Selected image file is empty (0 bytes). Please choose a valid photo.');
+      return;
+    }
     if (f.size > 10 * 1024 * 1024) {
       if (onError) onError('Image must be under 10 MB.');
       return;
@@ -62,8 +66,8 @@ export default function ImagePicker({ image, onImagePick, onImageRemove, onError
       setUploadProgress(null);
     } catch (err) {
       const msg = err.message || 'Image upload failed. Please try again.';
-      if (onError) onError(msg);
       onImageRemove();
+      if (onError) onError(msg);
     } finally {
       setIsUploading(false);
       setUploadProgress(null);

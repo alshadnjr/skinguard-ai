@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
 /**
  * Normalizes image URLs to relative same-origin paths (/api/...)
@@ -25,12 +25,15 @@ export default function SecureImage({
 }) {
   const [status, setStatus] = useState('loading'); // 'loading' | 'loaded' | 'error'
   const [retryNonce, setRetryNonce] = useState(0);
+  const imgRef = useRef(null);
 
   const cleanSrc = normalizeImageUrl(src);
 
   useEffect(() => {
     if (!cleanSrc) {
       setStatus('error');
+    } else if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setStatus('loaded');
     } else {
       setStatus('loading');
     }
@@ -144,6 +147,7 @@ export default function SecureImage({
       {/* Actual Protected Image */}
       {cleanSrc && status !== 'error' && (
         <img
+          ref={imgRef}
           src={computedSrc}
           alt={alt}
           crossOrigin={cleanSrc.startsWith('/') ? 'use-credentials' : 'anonymous'}

@@ -24,8 +24,8 @@ export default function Navbar() {
   };
 
   const handleLogout = async () => {
+    navigate('/login', { replace: true, state: null });
     await logout();
-    navigate('/login');
   };
 
   return (

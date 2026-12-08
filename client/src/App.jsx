@@ -6,8 +6,9 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
 
-// Lazy-loaded page components for optimal bundle splitting
-const Home = lazy(() => import('./pages/Home'));
+import Home from './pages/Home';
+
+// Lazy-loaded secondary page components for optimal bundle splitting
 const Detect = lazy(() => import('./pages/Detect'));
 const Wound = lazy(() => import('./pages/Wound'));
 const History = lazy(() => import('./pages/History'));

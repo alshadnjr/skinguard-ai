@@ -19,6 +19,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --teal: #2dd4bf;
     --ink: #e6f0f7;
     --mut: #9db2c3;
     --bg: #0b1722;
@@ -32,6 +33,7 @@
 }
 
 :root[data-theme="dark"] {
+  --teal: #2dd4bf;
   --ink: #e6f0f7;
   --mut: #9db2c3;
   --bg: #0b1722;
@@ -192,13 +194,24 @@ main {
   line-height: 1.5;
 }
 
+.hero .tag {
+  background: rgba(255, 255, 255, 0.85);
+  color: #0f766e;
+}
+
+.hero .btn.o {
+  background: #fff;
+  color: #0f766e;
+  border-color: #0f766e;
+}
+
 .btn {
   border: 0;
   border-radius: 12px;
   padding: 11px 18px;
   font: 600 15px inherit;
   cursor: pointer;
-  background: linear-gradient(135deg, var(--teal), var(--blue));
+  background: linear-gradient(135deg, #0f766e, #0369a1);
   color: #fff;
   display: inline-block;
   text-align: center;

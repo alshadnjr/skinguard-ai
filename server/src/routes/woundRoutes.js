@@ -94,7 +94,7 @@ woundRouter.post('/', validateBody(createWoundRecordSchema), async (req, res, ne
     const isAutoTooSmall = rawAutoPct < 1.0;
     const isAutoTooLarge = rawAutoPct > 48.0;
     const isAutoReliable = isAutoSuccessful && !isAutoTooSmall && !isAutoTooLarge;
-    const reliabilityScore = isAutoReliable ? 'HIGH' : 'LOW';
+    const _reliabilityScore = isAutoReliable ? 'HIGH' : 'LOW';
 
     let finalAreaCm2 = null;
     let autoAreaPct = null;
