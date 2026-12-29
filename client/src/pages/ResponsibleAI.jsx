@@ -129,7 +129,7 @@ export default function ResponsibleAI() {
       {/* Action CTA */}
       <div style={{ textAlign: 'center', marginBottom: '32px' }}>
         <NavLink to="/detect" className="btn p" style={{ textDecoration: 'none', display: 'inline-block' }}>
-          Proceed to Lesion Screening Tool →
+          Open the image demo →
         </NavLink>
       </div>
     </div>

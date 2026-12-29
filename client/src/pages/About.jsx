@@ -34,7 +34,7 @@ export default function About() {
     ['Early Diagnostic Window', 'Malignant melanoma and high-risk carcinomas have high cure rates when excised early before dermal invasion or metastasis.'],
     ['Transfer Learning in Dermatology', 'MobileNetV2 pre-trained on ImageNet reuses general low-level visual features (edges, textures) fine-tuned on HAM10000 dermoscopy.'],
     ['Explainable AI with Grad-CAM', 'Gradient-weighted Class Activation Mapping computes spatial gradient activations to reveal what pixels drove the AI decision.'],
-    ['Clinical AI Limitations', 'Dermatology AI is an assistive decision-support tool. It must never substitute for biopsy, dermoscopy, or physical exam by a specialist.'],
+    ['Clinical AI Limitations', 'This project has had no clinical testing. It must never substitute for biopsy, dermoscopy, or physical exam by a specialist.'],
   ];
 
   const studies = [
@@ -50,7 +50,7 @@ export default function About() {
     <div>
       <h1>About SkinGuard AI</h1>
       <p className="mut">
-        <b>"Smart Wound Healing Monitor for Identifying Skin Cancer Symptoms Using AI"</b> &mdash; Biology for Engineers Academic Project.
+        A Biology for Engineers class project. It cannot identify skin cancer.
       </p>
 
       {/* Live Model Architecture & Status Callout */}
@@ -64,7 +64,7 @@ export default function About() {
           <b>Training Reference Dataset:</b> HAM10000 (10,015 dermatoscopic images)
         </p>
 
-        {modelInfo?.smoke_test_run ? (
+        {modelInfo?.smoke_test_run !== false ? (
           <div
             style={{
               padding: '10px 14px',
@@ -76,7 +76,10 @@ export default function About() {
             }}
           >
             <b>⚠️ Demo Model Active (Smoke Test):</b> The currently loaded model weights are an experimental placeholder trained for 1 epoch on a 200-image subset to verify the end-to-end pipeline locally on macOS.
-            Metrics are not representative of clinical model capacity. To obtain diagnostic-grade weights, execute full 25-epoch GPU training via <code>train_colab.ipynb</code>.
+            {modelInfo?.overall_accuracy != null && (
+              <> Saved test result: {(modelInfo.overall_accuracy * 100).toFixed(1)}% accuracy and {(modelInfo.melanoma_vs_rest_sensitivity * 100).toFixed(0)}% of melanomas found.</>
+            )}
+            {' '}Full training (<code>train_colab.ipynb</code>) would improve the score, but would still not make this a medical tool.
             In accordance with clinical safety guidelines, numerical cancer possibility estimates and likelihood bands are strictly withheld when model confidence is under 60% (confidence &lt; 0.60).
           </div>
         ) : (
@@ -117,7 +120,7 @@ export default function About() {
           ))}
         </div>
         <div style={{ marginTop: '12px', padding: '10px 12px', backgroundColor: 'var(--c10)', borderRadius: '6px', fontSize: '12px', color: 'var(--fg)' }}>
-          <strong>🛡️ Lesion-Presence Gate:</strong> Before computing clinical risk, an automated gate verifies whether an actual focal lesion is present. Normal unlesioned skin, body outlines, and image quality issues are handled gracefully without false alarms.
+          <strong>🛡️ Lesion-Presence Gate:</strong> Before computing clinical risk, an automated gate verifies whether an actual focal lesion is present. It can be wrong in both directions, including missing a real spot.
         </div>
       </div>
 
@@ -135,7 +138,7 @@ export default function About() {
       </div>
 
       {/* Research References */}
-      <h2>Academic References &amp; Clinical Benchmarks</h2>
+      <h2>Academic References (other teams&rsquo; work, not results from this project)</h2>
       <div className="grid" style={{ marginBottom: '20px' }}>
         {studies.map(([title, desc], i) => (
           <div key={i} className="card">

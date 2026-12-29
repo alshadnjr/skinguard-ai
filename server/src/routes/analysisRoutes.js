@@ -13,10 +13,10 @@ export const analysisRouter = Router();
 
 // Medical next action advice
 export const NEXT = {
-  NONE: 'No suspicious lesion or wound detected. Maintain routine sun protection and monitor for any new or changing spots.',
+  NONE: 'The demo did not find a spot in this photo. That does not mean your skin is healthy. See a doctor about any spot that worries you.',
   RETAKE: 'Image quality is insufficient for a reliable assessment. Please retake following the camera guidance tips.',
   'NOT ASSESSED': 'We could not reliably assess this image – please retake a close-up, or have the area checked by a clinician if you are concerned.',
-  LOW: 'Continue monitoring and seek medical advice if changes occur.',
+  LOW: 'A low demo score does not mean a spot is safe. See a doctor about any spot that worries you.',
   MODERATE: 'Some unusual visual characteristics are present. Evaluation by a dermatologist is recommended.',
   HIGH: 'Potentially concerning visual characteristics were detected. Prompt medical assessment by a dermatologist is recommended.',
 };

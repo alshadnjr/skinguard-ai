@@ -66,8 +66,8 @@ export default function Detect() {
 
   return (
     <div>
-      <h1>Skin Disease Detection</h1>
-      <p className="mut">Upload a photograph of a skin lesion for AI-assisted visual screening and Grad-CAM attention analysis.</p>
+      <h1>Skin Image Demo</h1>
+      <p className="mut">See how the image pipeline works: upload, model output, and a Grad-CAM heatmap. The output is not a health check.</p>
 
       <div className="two">
         <div className="card">
@@ -142,7 +142,7 @@ export default function Detect() {
             disabled={!imageData || !imageData.serverImageUrl || busy}
             onClick={handleRunAnalysis}
           >
-            {busy ? 'Running AI Screening...' : 'Analyse Lesion'}
+            {busy ? 'Running demo...' : 'Analyse Lesion'}
           </button>
         </div>
 

@@ -139,7 +139,7 @@ export default function History() {
         <div className="card empty">Loading saved analysis records...</div>
       ) : analyses.length === 0 ? (
         <div className="card empty">
-          No saved analyses yet. Submit a skin photograph on the <b>Skin Disease Detection</b> page to view your history.
+          No saved analyses yet. Submit a skin photograph on the <b>Skin Image Demo</b> page to view your history.
         </div>
       ) : (
         <>

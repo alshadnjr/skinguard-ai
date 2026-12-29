@@ -7,8 +7,8 @@ export default function Home() {
   const steps = [
     ["1 Preprocess", "Images are resized and normalised."],
     ["2 Analyse", "A CNN (or visual feature analysis in demo mode) examines asymmetry, border, colour, diameter and texture."],
-    ["3 Classify", "With a trained model, lesions map to HAM10000 categories."],
-    ["4 Estimate risk", "Low, moderate or high, with a recommended next step."]
+    ["3 Classify", "The model picks one of 7 HAM10000 categories. It has barely been trained, so its picks are mostly wrong."],
+    ["4 Score", "The demo shows a low, moderate or high score. The score has not been shown to match real risk."]
   ];
 
   const conditions = [
@@ -24,18 +24,18 @@ export default function Home() {
   return (
     <div>
       <div className="hero">
-        <span className="tag">AI-Powered Skin Disease Identification and Wound Healing Monitor</span>
-        <h1>Look after your skin with SkinGuard AI</h1>
+        <span className="tag">Student engineering demo</span>
+        <h1>SkinGuard AI: how a skin-image app is built</h1>
         <p>
-          Upload a skin photograph for experimental visual screening, or track how a wound heals over
-          time with charts and side-by-side comparison.
+          A class project that joins a web app, an API and an image model. It cannot tell you whether a
+          spot is safe or dangerous.
         </p>
         <div className="row">
           <button type="button" className="btn" onClick={() => navigate('/detect')}>
-            Analyse Skin Image
+            Try the image demo
           </button>
           <button type="button" className="btn o" onClick={() => navigate('/wound')}>
-            Monitor Wound Healing
+            Try the wound log
           </button>
         </div>
       </div>
@@ -50,7 +50,7 @@ export default function Home() {
         ))}
       </div>
 
-      <h2>Conditions assessed</h2>
+      <h2>Categories in the training dataset</h2>
       <div>
         {conditions.map((c) => (
           <span key={c} className="tag">

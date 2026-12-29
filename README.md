@@ -1,12 +1,19 @@
 # SkinGuard AI
 
-**"Smart Wound Healing Monitor for Identifying Skin Cancer Symptoms using AI"**  
-*Biology for Engineers Academic Project*
+A student engineering demo: a React app, an Express API and a PyTorch image model working together. Built for a *Biology for Engineers* class.
 
----
+> ## ⚠️ This is not a health tool, and its AI model does not work
+> The model was trained for one pass on about 200 images, only to check that the parts connect. Its saved test ([metrics_report.json](ml-service/models/metrics_report.json)) used 30 images:
+>
+> | Measure | Result |
+> | :--- | :--- |
+> | Overall accuracy | **26.7%** |
+> | Melanomas found | **0 of 4** |
+> | Basal cell carcinomas found | **0 of 4** |
+>
+> Do not use it to decide about your skin. A "low" score does not mean a spot is safe. If a spot worries you, see a doctor, whatever this app says. It has had no clinical testing and has no medical approval.
 
-## ⚠️ Important Medical Disclaimer
-> **NON-DIAGNOSTIC RESEARCH PROTOTYPE:** This project is not a medical device and does not provide medical diagnosis. SkinGuard AI is developed exclusively as an educational, screening, and monitoring prototype. It **cannot diagnose skin diseases, detect skin cancer, or formulate clinical treatment plans**. AI results may be inaccurate, and serious conditions may be missed. Skin cancer can only be confirmed through appropriate clinical examination, dermatoscopy, and histopathological biopsy by a licensed physician or dermatologist.
+**What it does show:** connecting a web app to a model service, private image storage, sign-in and CSRF protection, Grad-CAM heatmaps, data export and account deletion.
 
 ---
 
@@ -23,7 +30,7 @@ flowchart TD
     subgraph Backend["Express + Node.js REST API (Port 5050)"]
         AuthMid["JWT Auth & CSRF Middleware"]
         UploadPipe["Sharp Image Pipeline (EXIF strip, magic bytes)"]
-        ABCDE["ABCDE Clinical Heuristics Engine"]
+        ABCDE["ABCDE Heuristics (not validated)"]
         MLClient["ML Client (HTTP + Secret Key)"]
         MeController["GDPR Export & Cascade Delete Controller"]
     end
@@ -61,13 +68,15 @@ flowchart TD
 
 ## Key Features
 
-1. **7-Class Lesion Classification (HAM10000):** Fine-tuned MobileNetV2 architecture classifying dermatological lesions across `akiec`, `bcc`, `bkl`, `df`, `mel`, `nv`, and `vasc`.
-2. **Clinical ABCDE Heuristics Engine:** Server-side Sharp-powered image analysis estimating Asymmetry index, Border irregularity, Colour variation, Diameter threshold, and Evolution reporting.
-3. **Explainable AI (Grad-CAM):** Gradient-weighted Class Activation Mapping generates visual heatmaps highlighting exact pixel regions informing neural network predictions.
+These describe what the code does, not how well it works on real skin.
+
+1. **7-Class Lesion Classification (HAM10000):** A MobileNetV2 that outputs one of `akiec`, `bcc`, `bkl`, `df`, `mel`, `nv`, and `vasc`.
+2. **ABCDE Heuristics:** Server-side image analysis (Sharp) with rough estimates of Asymmetry index, Border irregularity, Colour variation, Diameter threshold, and Evolution reporting.
+3. **Explainable AI (Grad-CAM):** Gradient-weighted Class Activation Mapping generates visual heatmaps showing which image areas influenced the prediction.
 4. **Shannon Entropy Uncertainty Guardrail:** Calculates normalized entropy across class probabilities; if ambiguity exceeds the threshold or confidence is low, system outputs *"Inconclusive – see a dermatologist"*.
 5. **Wound Healing Segmentation & Longitudinal Tracking:** Automated color-distance segmentation and morphological closing computes surface area in cm² (with coin/ruler scale calibration) or relative percentage.
 6. **SVG Longitudinal Healing Trend Analysis:** Interactive visual vector chart tracking surface area reduction, healing trajectory (Accelerated, Healing Normally, Stalled, Regressing), and warning signs.
-7. **Clinical PDF Report Generation:** Standardized single-page clinical screening reports formatted with jsPDF (dynamically imported to minimize initial bundle size).
+7. **PDF export:** A single-page copy of the demo output, marked as not a medical report, made with jsPDF (dynamically imported to minimize initial bundle size).
 8. **GDPR Compliance & Privacy Hardening:**
    - Cascade account deletion (`DELETE /api/me`) wiping database documents and physically unlinking disk files.
    - Machine-readable data export (`GET /api/me/export`).
@@ -173,7 +182,7 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000
 cd client
 cp .env.example .env
 npm install
-npm test            # Run 29-test Vitest suite across 5 files
+npm test            # Run 30-test Vitest suite across 6 files
 npm run build       # Verify optimized production bundle
 npm run dev         # Starts on http://localhost:5180
 ```
@@ -195,9 +204,9 @@ See `.env.example`, `server/.env.example`, `ml-service/.env.example`, and `clien
 
 ---
 
-## How to Replace the Smoke-Test Model with Fully-Trained Weights
+## How to Train the Model Fully
 
-The active repository includes an honest **smoke-test checkpoint** trained for pipeline verification. To train and deploy diagnostic-grade weights:
+The saved results come from a **smoke-test run**, made only to check the pipeline. Full training should raise the score, but the result would still be a class project and **not** a medical tool:
 
 1. Open `ml-service/train_colab.ipynb` in [Google Colab](https://colab.research.google.com).
 2. Connect a GPU runtime (T4 or A100).
@@ -209,7 +218,7 @@ The active repository includes an honest **smoke-test checkpoint** trained for p
    cp /path/to/downloaded/skin_model.pt ml-service/models/skin_model.pt
    cp /path/to/downloaded/metrics_report.json ml-service/models/metrics_report.json
    ```
-7. Verify `/api/model-info` reflects the new metrics and disables the smoke-test warning banner automatically.
+7. Update the figures in this README and in `DEMO_WARNING` (`client/src/utils/constants.js`). A test fails until the app's warning matches the new results. Keep the "not a health tool" warning whatever the score.
 
 ---
 

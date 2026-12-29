@@ -7,6 +7,7 @@ import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
 
 import Home from './pages/Home';
+import { DEMO_WARNING } from './utils/constants';
 
 // Lazy-loaded secondary page components for optimal bundle splitting
 const Detect = lazy(() => import('./pages/Detect'));
@@ -44,6 +45,9 @@ export default function App() {
         <BrowserRouter>
           <Navbar />
           <main id="app">
+            <div className="ban" role="note">
+              <b>⚠️ {DEMO_WARNING}</b>
+            </div>
             <Suspense fallback={<PageFallback />}>
               <Routes>
                 <Route path="/" element={<Home />} />

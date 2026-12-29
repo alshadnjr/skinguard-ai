@@ -1,3 +1,5 @@
+import { DEMO_WARNING } from './constants';
+
 /**
  * Converts an image URL (or base64 string) to an HTMLImageElement or data URL.
  */
@@ -22,7 +24,7 @@ async function getBase64ImageFromUrl(url) {
 }
 
 /**
- * Generates and triggers download of a standardized clinical screening report PDF.
+ * Generates and triggers download of a demo output PDF.
  */
 export async function downloadAnalysisPdf(analysis) {
   if (!analysis) return;
@@ -48,9 +50,15 @@ export async function downloadAnalysisPdf(analysis) {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(14);
   doc.setTextColor(255, 255, 255);
-  doc.text('SkinGuard AI — Skin Lesion Screening Report', margin + 4, y + 9);
+  doc.text('SkinGuard AI: Demo Output (not a medical report)', margin + 4, y + 9);
 
-  y += 20;
+  y += 18;
+
+  doc.setFontSize(8.5);
+  doc.setTextColor(185, 28, 28);
+  doc.text(doc.splitTextToSize(DEMO_WARNING, contentWidth), margin, y);
+
+  y += 13;
 
   // Metadata row
   doc.setFont('helvetica', 'normal');
@@ -81,12 +89,12 @@ export async function downloadAnalysisPdf(analysis) {
   doc.setFontSize(11);
   doc.setTextColor(255, 255, 255);
   const riskTitle = risk === 'NONE'
-    ? 'Screening Assessment: NO LESION DETECTED (NONE)'
+    ? 'DEMO ONLY: NO LESION FOUND'
     : risk === 'RETAKE'
     ? 'Screening Assessment: IMAGE QUALITY RETAKE (NO RISK ASSIGNED)'
     : risk === 'NOT ASSESSED'
     ? 'Screening Assessment: UNABLE TO ASSESS (NOT ASSESSED)'
-    : `Screening Risk Assessment: ${risk} RISK`;
+    : `DEMO ONLY: ${risk} RISK SCORE`;
   doc.text(riskTitle, margin + 4, y + 8);
 
   y += 18;
@@ -95,7 +103,7 @@ export async function downloadAnalysisPdf(analysis) {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
   doc.setTextColor(30, 41, 59);
-  doc.text('AI Screening Model Results', margin, y);
+  doc.text('Barely Trained Demo Model Output', margin, y);
 
   y += 6;
 
@@ -115,7 +123,7 @@ export async function downloadAnalysisPdf(analysis) {
 
   doc.text(`Primary Pattern: ${labelText}`, margin, y);
   y += 5;
-  doc.text(`Diagnostic Category: ${categoryText}`, margin, y);
+  doc.text(`Category: ${categoryText}`, margin, y);
   y += 5;
   doc.text(`Model Confidence: ${confText}    |    Uncertainty Score (Entropy): ${uncertText}`, margin, y);
   y += 5;
@@ -300,11 +308,11 @@ export async function downloadAnalysisPdf(analysis) {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8.5);
   doc.setTextColor(15, 118, 110);
-  doc.text('Recommended Next Action:', margin + 3, y + 5);
+  doc.text('What to do next:', margin + 3, y + 5);
 
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(51, 65, 85);
-  const actionText = analysis.nextAction || 'Continue routine skin monitoring and see a dermatologist if changes occur.';
+  const actionText = analysis.nextAction || 'See a doctor about any spot that worries you.';
   const splitAction = doc.splitTextToSize(actionText, contentWidth - 6);
   doc.text(splitAction, margin + 3, y + 10);
 

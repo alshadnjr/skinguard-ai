@@ -2,10 +2,10 @@ import React from 'react';
 
 export default function RiskBanner({ risk = 'MODERATE', modelVersion = 'v1.0.0-mobilenetv2' }) {
   const getRiskLabel = () => {
-    if (risk === 'NONE') return 'NO LESION DETECTED (NONE)';
+    if (risk === 'NONE') return 'DEMO ONLY: NO LESION FOUND';
     if (risk === 'RETAKE') return 'IMAGE QUALITY RETAKE';
     if (risk === 'NOT ASSESSED') return 'UNABLE TO ASSESS (NOT ASSESSED)';
-    return `${risk} RISK`;
+    return `DEMO ONLY: ${risk} RISK SCORE`;
   };
 
   return (
@@ -24,7 +24,7 @@ export default function RiskBanner({ risk = 'MODERATE', modelVersion = 'v1.0.0-m
             border: '1px solid var(--c1)',
           }}
         >
-          Experimental screening model
+          Barely trained demo model
         </span>
         <span style={{ fontSize: '12px', color: 'var(--mut)' }}>
           {modelVersion} (HAM10000 Transfer Learning)

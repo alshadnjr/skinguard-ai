@@ -1,6 +1,6 @@
 # SkinGuard AI — 5-Minute Academic Presentation & Demo Script
 
-**Project Title:** Smart Wound Healing Monitor for Identifying Skin Cancer Symptoms using AI  
+**Project Title:** SkinGuard AI, a student demo of a skin-image app (not a health tool)  
 **Course Context:** Biology for Engineers Academic Curriculum  
 **Target Duration:** 5 Minutes
 
@@ -23,9 +23,9 @@
 
 ### [0:00 – 0:45] Minute 1: Academic Motivation & The Clinical Problem
 - **Spoken:**
-  > *"Good morning/afternoon. Today I am presenting SkinGuard AI, an assistive computational screening and wound monitoring prototype developed for Biology for Engineers.*
+  > *"Good morning/afternoon. Today I am presenting SkinGuard AI, a student engineering demo built for Biology for Engineers. It is not a health tool: in its saved test the model was right on 26.7% of 30 images and missed all 4 melanomas.*
   > *Skin cancer, particularly malignant melanoma, has cure rates exceeding 90% when identified early, but late detection is often fatal. Simultaneously, chronic non-healing wounds can mask malignant transformations such as Marjolin ulcers.*
-  > *Our goal is not to replace clinicians—in fact, our system includes strict medical disclaimers on every view and never issues diagnostic declarations. Rather, it serves as an engineering prototype demonstrating how convolutional neural networks, explainable AI, and longitudinal computer vision can aid self-monitoring and triage."*
+  > *So this talk is about how the parts of such an app fit together, and what would have to be proven before anyone could rely on one."*
 - **Action:**
   - Show the **Home Page** hero section with teal/blue theme and clearly visible Medical Disclaimer.
 
@@ -38,7 +38,7 @@
   - Click **Login** → enter `demo@skinguard.ai` / `DemoPassword123!`.
   - Navigate to **Detect** (`/detect`).
   - Upload a skin photograph (or use a sample from `ml-service/data/` or camera).
-  - Enter diameter `5.5 mm`, leave 'recently changed' unchecked, click **Run AI Screening**.
+  - Enter diameter `5.5 mm`, leave 'recently changed' unchecked, click **Analyse Lesion**.
 - **Spoken:**
   > *"Notice what happens: our Node.js backend strips EXIF metadata for privacy, validates magic bytes, and dispatches the image to our PyTorch FastAPI microservice.*
   > *Our MobileNetV2 network evaluates the image across the 7 HAM10000 diagnostic categories. But a critical principle of Responsible AI is avoiding algorithmic overconfidence.*
@@ -69,14 +69,14 @@
 
 ### [3:00 – 3:45] Minute 4: Clinical History & PDF Report Export
 - **Spoken:**
-  > *"Patients frequently need to bring findings to their dermatologist or primary care provider."*
+  > *"The app can also save its demo output as a file."*
 - **Action:**
   - Navigate to **History** (`/history`).
   - Show the screening history cards.
   - Select two records and click **Compare Selected** to demonstrate side-by-side differential analysis.
   - Open a report and click **Download PDF Report**.
 - **Spoken:**
-  > *"With one click, our client dynamically imports jsPDF—keeping our initial bundle under 350 kB—and generates a standardized clinical screening report containing the original lesion, Grad-CAM activation, ABCDE metrics, and formal medical disclaimers ready for clinical review."*
+  > *"With one click, our client dynamically imports jsPDF—keeping our initial bundle under 350 kB—and makes a PDF of the demo output. Every copy says at the top that it is not a medical report."*
 
 ---
 

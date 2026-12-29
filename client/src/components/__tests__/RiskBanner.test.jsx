@@ -6,12 +6,12 @@ import RiskBanner from '../RiskBanner';
 describe('RiskBanner Component', () => {
   it('renders specified risk level correctly', () => {
     render(<RiskBanner risk="HIGH" modelVersion="v1.0.0-mobilenetv2" />);
-    expect(screen.getByText('HIGH RISK')).toBeInTheDocument();
+    expect(screen.getByText('DEMO ONLY: HIGH RISK SCORE')).toBeInTheDocument();
   });
 
-  it('renders NONE risk as NO LESION DETECTED', () => {
+  it('renders NONE risk as a demo result, not a clean bill of health', () => {
     render(<RiskBanner risk="NONE" modelVersion="v1.0.0-mobilenetv2" />);
-    expect(screen.getByText('NO LESION DETECTED (NONE)')).toBeInTheDocument();
+    expect(screen.getByText('DEMO ONLY: NO LESION FOUND')).toBeInTheDocument();
   });
 
   it('renders RETAKE risk as IMAGE QUALITY RETAKE', () => {
@@ -24,9 +24,9 @@ describe('RiskBanner Component', () => {
     expect(screen.getByText('UNABLE TO ASSESS (NOT ASSESSED)')).toBeInTheDocument();
   });
 
-  it('renders experimental screening badge and model version', () => {
+  it('renders untrained demo badge and model version', () => {
     render(<RiskBanner risk="LOW" modelVersion="v1.0.0-mobilenetv2" />);
-    expect(screen.getByText('Experimental screening model')).toBeInTheDocument();
+    expect(screen.getByText('Barely trained demo model')).toBeInTheDocument();
     expect(screen.getByText(/v1.0.0-mobilenetv2/)).toBeInTheDocument();
   });
 

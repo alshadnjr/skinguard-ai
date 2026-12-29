@@ -172,7 +172,7 @@ def main():
         print("        2. Vulnerability to dark vignette borders, hair shafts, and skin folds.")
         print("        3. Average boundary overlap is below acceptable surgical/diagnostic threshold (0.50 IoU).")
         print("\n  [✓] RECOMMENDATION & NEXT STEPS:")
-        print("      To achieve clinical-grade area quantification, train a dedicated Deep Learning Segmentation Model:")
+        print("      To improve area measurement, train a dedicated Deep Learning Segmentation Model:")
         print("        - Architecture: U-Net with pre-trained MobileNetV2 backbone (encoder pre-trained on ImageNet).")
         print("        - Benchmark Dataset: ISIC 2018 Task 1 (Lesion Boundary Segmentation, 2,594 dermoscopic images with expert ground truth) + Medetec Wound Dataset.")
         print("        - Training Platform: Google Colab GPU (T4/A100).")

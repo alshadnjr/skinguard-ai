@@ -69,7 +69,7 @@ Three distinct HAM10000 sample images were uploaded and processed end-to-end thr
 
 ### Model Accuracy Concerns (Flagged)
 - **All 3 images return `"Inconclusive – see a dermatologist"`** for the primary ML class label because `ml-service/models/skin_model.pt` is a **1-epoch smoke-test checkpoint** (`overall_accuracy: 0.2667`, `melanoma_vs_rest_sensitivity: 0.0` in `metrics_report.json`). Its softmax outputs hover around `20%–22%`, well below `CONFIDENCE_THRESHOLD = 0.60`, so the safety guardrail properly refuses to claim a confident class.
-- Meanwhile, the server-side **ABCDE clinical heuristics + risk scoring engine** differentiates the three lesions meaningfully (`HIGH RISK` for `sample_mel.jpg` with 5 ABCDE flags, `MODERATE RISK` for `sample_nv.jpg`, and `LOW RISK` for `sample_vasc.jpg`), and Grad-CAM overlays + segmentation masks render cleanly (`0` broken images).
+- Meanwhile, the server-side **ABCDE clinical heuristics + risk scoring engine** gave the three lesions different scores (`HIGH RISK` for `sample_mel.jpg` with 5 ABCDE flags, `MODERATE RISK` for `sample_nv.jpg`, and `LOW RISK` for `sample_vasc.jpg`; three images are far too few to show that the scores mean anything), and Grad-CAM overlays + segmentation masks render cleanly (`0` broken images).
 - Full GPU training via `ml-service/train_colab.ipynb` (25 epochs on all 10,015 HAM10000 images) is required before using ML class predictions beyond pipeline demonstration.
 
 ---
@@ -109,5 +109,5 @@ Zero horizontal overflow (`scrollWidth <= clientWidth`) at all three tested brea
 
 ## 7. Remaining Issues / Deployment Prerequisites
 
-- **Smoke-test ML weights:** Replace `ml-service/models/skin_model.pt` with full 25-epoch trained weights from `ml-service/train_colab.ipynb` for clinical-grade classification confidence.
+- **Smoke-test ML weights:** Replace `ml-service/models/skin_model.pt` with full 25-epoch trained weights from `ml-service/train_colab.ipynb` for a fairer test of the pipeline. Even then it would not be a medical tool.
 - **Cloud Deployment Login Required:** Vercel CLI (`vercel`), Render/Railway/HF Spaces, and MongoDB Atlas / Cloudinary credentials require user authentication/secrets before live cloud deployment (Phase 3 & Phase 4 against live URL).

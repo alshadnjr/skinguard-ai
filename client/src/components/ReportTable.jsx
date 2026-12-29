@@ -587,7 +587,7 @@ export default function ReportTable({ report }) {
       <p style={{ lineHeight: '1.5' }}>{report.summary}</p>
 
       {/* Recommended Next Action */}
-      <h3>Recommended Clinical Next Action</h3>
+      <h3>What to do next</h3>
       <div
         style={{
           padding: '12px 14px',
@@ -598,7 +598,7 @@ export default function ReportTable({ report }) {
         }}
       >
         <p style={{ margin: 0, fontWeight: 500, color: 'var(--fg)' }}>
-          {report.nextAction || 'Continue routine monitoring and seek professional medical advice if changes occur.'}
+          {report.nextAction || 'See a doctor about any spot that worries you.'}
         </p>
         <p style={{ margin: '6px 0 0 0', fontSize: '12px', color: 'var(--mut)' }}>
           Do not attempt to self-medicate or self-diagnose. Confirmation requires direct physical examination by a dermatologist and histopathological biopsy.
